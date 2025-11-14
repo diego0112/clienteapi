@@ -15,131 +15,120 @@ if (isset($_SESSION['user_id'])) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login - API Docentes</title>
-  <style>
+  <title>Login - API</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+<style>
     body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f0f2f5;
-      margin: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
     }
-
-    /* ===== LOGIN CARD ===== */
     .auth-card {
-      background: #fff;
-      width: 100%;
-      max-width: 380px;
-      padding: 2rem;
-      border-radius: 8px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        background: #fff;
+        width: 100%;
+        max-width: 380px;
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        text-align: center;
     }
-
     .auth-title {
-      text-align: center;
-      margin-bottom: 1.5rem;
-      font-size: 1.5rem;
-      font-weight: bold;
-      color: #222;
+        margin-bottom: 1.5rem;
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #222;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
-
-    /* ALERTAS */
-    .alert {
-      padding: 12px;
-      border-radius: 5px;
-      margin-bottom: 1rem;
-      font-size: 0.95rem;
+    .auth-title i {
+        margin-right: 10px;
+        color: #6c5ce7;
     }
-
-    .alert-success {
-      background: #d4edda;
-      color: #155724;
-      border: 1px solid #c3e6cb;
-    }
-
-    .alert-error {
-      background: #f8d7da;
-      color: #721c24;
-      border: 1px solid #f5c6cb;
-    }
-
-    /* FORM */
     .form-group {
-      margin-bottom: 1.2rem;
+        margin-bottom: 1.2rem;
+        position: relative;
     }
-
     .form-input {
-      width: 100%;
-      padding: 0.8rem;
-      border: 1px solid #ddd;
-      border-radius: 5px;
-      font-size: 1rem;
-      transition: border 0.3s;
+        width: 80%;
+        padding: 0.8rem 0.8rem 0.8rem 3rem;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 1rem;
+        transition: border 0.3s;
     }
-
     .form-input:focus {
-      outline: none;
-      border-color: #007bff;
-      box-shadow: 0 0 0 3px rgba(0,123,255,0.2);
+        outline: none;
+        border-color: #6c5ce7;
+        box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.2);
     }
-
+    .form-group i {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #6c5ce7;
+    }
     .btn-submit {
-      width: 100%;
-      padding: 0.9rem;
-      background: #007bff;
-      color: #fff;
-      border: none;
-      border-radius: 5px;
-      font-size: 1rem;
-      font-weight: bold;
-      cursor: pointer;
-      transition: background 0.3s;
+        width: 100%;
+        padding: 0.9rem;
+        background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s;
     }
-
     .btn-submit:hover {
-      background: #0056b3;
+        background: linear-gradient(135deg, #a29bfe, #6c5ce7);
     }
-
-    /* INFO TEST DATA */
-    .test-info {
-      margin-top: 1.5rem;
-      font-size: 0.85rem;
-      color: #555;
-      text-align: center;
-      line-height: 1.4;
+    .alert {
+        padding: 12px;
+        border-radius: 5px;
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
     }
-  </style>
-</head>
-<body>
-  <div class="auth-card">
-    <h2 class="auth-title">Iniciar Sesión</h2>
+    .alert i {
+        margin-right: 10px;
+    }
+    .alert-success {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+    .alert-error {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+</style>
 
-    <!-- Mensajes -->
+<div class="auth-card">
+    <h2 class="auth-title"><i class="fas fa-mobile-alt"></i> Iniciar Sesión</h2>
     <?php if (isset($_GET['logout']) && $_GET['logout'] == 1): ?>
-      <div class="alert alert-success">
-        ✅ Sesión cerrada exitosamente
-      </div>
+        <div class="alert alert-success"><i class="fas fa-check-circle"></i> Sesión cerrada exitosamente</div>
     <?php endif; ?>
-
     <?php if (isset($_GET['error']) && $_GET['error'] == 1): ?>
-      <div class="alert alert-error">
-        ❌ Usuario o contraseña incorrectos
-      </div>
+        <div class="alert alert-error"><i class="fas fa-exclamation-circle"></i> Usuario o contraseña incorrectos</div>
     <?php endif; ?>
-
     <form action="<?php echo BASE_URL; ?>public/index.php?action=login" method="POST">
-      <div class="form-group">
-        <input type="text" name="username" class="form-input" placeholder="Usuario" value="" required>
-      </div>
-      <div class="form-group">
-        <input type="password" name="password" class="form-input" placeholder="Contraseña" value="" required>
-      </div>
-      <button type="submit" class="btn-submit">Ingresar</button>
+        <div class="form-group">
+            <i class="fas fa-user"></i>
+            <input type="text" name="username" class="form-input" placeholder="Usuario" required>
+        </div>
+        <div class="form-group">
+            <i class="fas fa-lock"></i>
+            <input type="password" name="password" class="form-input" placeholder="Contraseña" required>
+        </div>
+        <button type="submit" class="btn-submit"><i class="fas fa-sign-in-alt"></i> Ingresar</button>
     </form>
-
-    
-  </div>
-</body>
-</html>
+</div>

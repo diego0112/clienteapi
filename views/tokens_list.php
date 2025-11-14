@@ -14,10 +14,10 @@ $tokenController = new TokenController();
 $tokens = $tokenController->listarTokens();
 require_once __DIR__ . '/include/header.php';
 ?>
+
 <style>
     /* Estilos globales */
     .container {
-        max-width: 1000px;
         margin: 2rem auto;
         padding: 0 1rem;
     }
@@ -82,11 +82,11 @@ require_once __DIR__ . '/include/header.php';
         font-size: 0.8rem;
     }
     .btn-warning {
-        background-color: #f39c12;
+        background-color: #0984e3;
         color: white;
     }
     .btn-warning:hover {
-        background-color: #e67e22;
+        background-color: #74b9ff;
     }
     /* Código del token */
     code {
@@ -114,7 +114,6 @@ require_once __DIR__ . '/include/header.php';
             <table class="table">
                 <thead>
                     <tr>
-                      
                         <th>Token</th>
                         <th>Acciones</th>
                     </tr>
@@ -122,14 +121,13 @@ require_once __DIR__ . '/include/header.php';
                 <tbody>
                     <?php foreach ($tokens as $token): ?>
                     <tr>
-                       
                         <td>
                             <code style="font-size: 0.85rem; background: #f0f0f0; padding: 0.25rem 0.5rem; border-radius: 3px;">
-                                <?php echo substr($token['token'], 0, 20) . '...'; ?>
+                                <?php echo substr($token['token'], 0, 55); ?>
                             </code>
                         </td>
                         <td>
-                            <a href="<?php echo BASE_URL; ?>views/token_form.php?edit=<?php echo $token['id_client_api']; ?>" class="btn btn-small btn-warning">
+                            <a href="<?php echo BASE_URL; ?>views/token_form.php?edit=<?php echo urlencode($token['token']); ?>" class="btn btn-small btn-warning">
                                 <i class="fas fa-edit"></i> Actualizar
                             </a>
                         </td>

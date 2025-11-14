@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscador de Celulares - API Cliente</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="back-button">
+            <a href="../views/dashboard.php" class="btn btn-back">
+                <i class="fas fa-arrow-left"></i> Regresar al Dashboard
+            </a>
+        </div>
+        <h1><i class="fas fa-mobile-alt"></i> Buscador de Celulares</h1>
+        <form id="frmApi">
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="search"
+                    placeholder="Buscar por IMEI, Número de Serie o Modelo..."
+                    autocomplete="off"
+                    oninput="buscarCelulares()"
+                >
+            </div>
+        </form>
+        <div id="resultados" class="resultados-container"></div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('search').oninput = buscarCelulares;
+        });
+    </script>
+    <script src="js/api.js"></script>
+</body>
+</html>

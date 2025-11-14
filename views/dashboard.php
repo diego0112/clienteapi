@@ -10,96 +10,124 @@ if (!isset($_SESSION['user_id'])) {
 require_once __DIR__ . '/include/header.php';
 ?>
 <style>
-    /* Estilos globales */
-    .container {
-        max-width: 1000px;
-        margin: 2rem auto;
-        padding: 0 1rem;
-    }
+    /* Contenedor del dashboard */
     .dashboard-container {
-        background-color: #ffffff;
-        border-radius: 10px;
-        padding: 2rem;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        
+         margin: 20px;
+        padding: 20px;
+        background: #ffffffff;
+        min-height: 100vh;
+        border-radius: 20px;
+        box-shadow: 0 30px 50px rgba(0, 0, 0, 0.1);
     }
-    /* Bienvenida */
-    .dashboard-welcome {
+    /* Nombre de bienvenida */
+    .nombre {
+        color: white;
+        font-size: 32px;
+        font-weight: 700;
         text-align: center;
-        margin-bottom: 2rem;
+        margin-bottom: 35px;
+        text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: fadeInDown 0.8s ease-out;
     }
-    .dashboard-welcome h2 {
-        color: #2c3e50;
-        font-size: 1.75rem;
-        margin-bottom: 0.5rem;
+    .nombre i {
+        margin-right: 15px;
+        color: #ffeaa7;
+        font-size: 36px;
+        animation: bounce 2s infinite;
     }
-    .dashboard-welcome p {
-        color: #7f8c8d;
-        font-size: 1.1rem;
+    /* Cards del dashboard */
+    .card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(15px);
+        border-radius: 20px;
+        padding: 30px;
+        margin-bottom: 25px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        animation: fadeInUp 0.8s ease-out;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
+    }
+    .card h3 {
+        color: #2d3436;
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        border-bottom: 2px solid #f1f3f4;
+        padding-bottom: 15px;
+    }
+    .card h3 i {
+        margin-right: 12px;
+       
+        font-size: 22px;
+       
+        background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+        color: white;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
     /* Acciones rápidas */
     .quick-actions {
-        margin-bottom: 2rem;
-    }
-    .quick-actions h3 {
-        color: #2c3e50;
-        margin-bottom: 1rem;
-        font-size: 1.25rem;
-    }
-    .btn-container {
-        display: flex;
-        gap: 1rem;
-        flex-wrap: wrap;
-    }
-    /* Botones */
-    .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-        padding: 0.75rem 1.5rem;
-        border-radius: 5px;
-        text-decoration: none;
-        font-weight: 500;
-        transition: all 0.2s ease;
-    }
-    .btn-primary {
-        background-color: #3498db;
-        color: white;
-    }
-    .btn-primary:hover {
-        background-color: #2980b9;
-        transform: translateY(-2px);
-    }
-    /* Información de sesión */
-    .session-info {
-        background: #f7f9fa;
-        padding: 1.5rem;
-        border-radius: 8px;
-        border-left: 4px solid #3498db;
-    }
-    .session-info h4 {
-        color: #2c3e50;
-        margin-bottom: 1rem;
-    }
-    .session-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 1rem;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+        width: 50px;
     }
-    .session-item strong {
-        display: block;
-        margin-bottom: 0.25rem;
-        color: #7f8c8d;
+    .quick-actions a {
+        display: flex;
+        align-items: center;
+        padding: 18px 25px;
+        background:  #0984e3;
+        color: white;
+        text-decoration: none;
+        border-radius: 15px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 25px rgba(116, 185, 255, 0.3);
     }
-    /* Animación */
-    .fade-in {
-        animation: fadeIn 0.5s ease-in-out;
+    .quick-actions a i {
+        margin-right: 12px;
+        font-size: 18px;
     }
-    @keyframes fadeIn {
-        from { opacity: 0; }
-        to { opacity: 1; }
+    .quick-actions a:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 35px rgba(116, 185, 255, 0.4);
+    }
+    /* Animaciones */
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounce {
+        0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+        40% { transform: translateY(-10px); }
+        60% { transform: translateY(-5px); }
+    }
+    /* Responsive */
+    @media (max-width: 768px) {
+        .dashboard-container { padding: 15px; }
+        .quick-actions { grid-template-columns: 1fr; }
     }
 </style>
+
 
 <div class="container fade-in">
     <div class="dashboard-container">
@@ -109,29 +137,21 @@ require_once __DIR__ . '/include/header.php';
             <p>Bienvenido a tu panel de cliente.</p>
         </div>
 
-        <!-- Acciones rápidas -->
+         <div class="card">
+        <h3><i class="fas fa-rocket"></i> Acciones Rápidas</h3>
         <div class="quick-actions">
-            <h3><i class="fas fa-rocket"></i> Acciones Rápidas</h3>
-            <div class="btn-container">
-                <a href="<?php echo BASE_URL; ?>views/tokens_list.php" class="btn btn-primary">
+             <a href="<?php echo BASE_URL; ?>views/tokens_list.php" class="btn btn-primary">
                     <i class="fas fa-key"></i> Mis Tokens API
                 </a>
-                
+                <a href="<?php echo BASE_URL; ?>api_cliente/" class="btn btn-success" target="">
+            <i class="fas fa-external-link-alt"></i> Ir al API Cliente
+        </a>
             </div>
-        </div>
+    </div>
+        <!-- Acciones rápidas -->
+        
 
-        <!-- Información del usuario -->
-        <div class="session-info">
-            <h4><i class="fas fa-info-circle"></i> Información de la Sesión</h4>
-            <div class="session-grid">
-                <div class="session-item">
-                    <strong>ID:</strong> <?php echo $_SESSION['user_id']; ?>
-                </div>
-                <div class="session-item">
-                    <strong>Usuario:</strong> <?php echo htmlspecialchars($_SESSION['username']); ?>
-                </div>
-            </div>
-        </div>
+      
     </div>
 </div>
 
