@@ -1,4 +1,4 @@
- <?php
+<?php
 // controllers/TokenController.php
 require_once __DIR__ . '/../models/Token.php';
 
